@@ -41,6 +41,20 @@ fn shortcut_sheet_opens_with_f1_and_closes_with_escape() {
     assert!(h.query_by_label("Keyboard shortcuts").is_none());
 }
 
+/// The snapshots draw the fixture's Chinese clip name in Microsoft YaHei UI.
+/// If this fails, the snapshot failures that come with it are about the
+/// machine's fonts, not the UI.
+#[test]
+fn chinese_text_uses_the_snapshot_font() {
+    use egui::epaint::text::{FallbackRequest, FontFamily, FontProvider};
+    let provider = support::font_provider();
+    for c in "老师你好".chars() {
+        let cluster = c.to_string();
+        let font = provider.font_for(&FallbackRequest { cluster: &cluster, family: &FontFamily::Proportional }).map(|f| f.name);
+        assert!(font.as_deref().is_some_and(|name| name.contains("Microsoft YaHei")), "{c} would be drawn with {font:?}");
+    }
+}
+
 #[test]
 fn shell_snapshots() {
     let mut results = egui_kittest::SnapshotResults::new();

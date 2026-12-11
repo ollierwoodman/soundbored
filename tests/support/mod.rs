@@ -104,8 +104,19 @@ pub fn fixture(name: &str) -> (Paths, Config, Library) {
     (paths, config, library)
 }
 
+/// The system font provider the harnesses use.
+///
+/// The fixture's Chinese clip name (老师你好) is drawn with a system font. By
+/// default the provider picks it by the machine's language, so a PC set to
+/// English or Japanese could pick a different font from the one in the
+/// snapshots. Pinning Simplified Chinese makes every Windows PC pick Microsoft
+/// YaHei UI.
+pub fn font_provider() -> egui_system_font_provider::SystemFontProvider {
+    egui_system_font_provider::SystemFontProvider::new().with_locale(Some("zh-CN"))
+}
+
 fn font_setup(ctx: &egui::Context) {
-    ctx.add_font_provider(Arc::new(egui_system_font_provider::SystemFontProvider::new()));
+    ctx.add_font_provider(Arc::new(font_provider()));
 }
 
 /// A brand-new user: empty profile, default settings (the wizard shows).

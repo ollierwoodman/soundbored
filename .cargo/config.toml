@@ -2,3 +2,10 @@
 # Visual C++ Redistributable (no VCRUNTIME140.dll import).
 [target.x86_64-pc-windows-msvc]
 rustflags = ["-C", "target-feature=+crt-static"]
+
+# The UI tests render with wgpu (the app itself uses OpenGL through glow and
+# ignores this). Limit wgpu to DirectX 12, whose software renderer draws the
+# snapshots: looking for OpenGL adapters loads the GPU vendor's OpenGL
+# driver, and AMD's sometimes crashes the test process as it exits.
+[env]
+WGPU_BACKEND = "dx12"

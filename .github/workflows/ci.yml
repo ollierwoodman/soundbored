@@ -38,7 +38,7 @@ jobs:
       # Unit tests plus the headless UI tests (tests/ui_*.rs). The #[ignore]d tests need the
       # network, real audio devices or injected key presses, so they only run by hand.
       - name: Test
-        run: cargo test --locked
+        run: cargo test --locked --no-fail-fast
 
       # When a UI snapshot doesn't match, egui_kittest writes <name>.new.png and <name>.diff.png
       # next to the baseline. Download them from the run's artifacts to see what changed.
