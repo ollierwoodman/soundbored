@@ -17,7 +17,7 @@ arc-swap = "1.9.5"
 cpal = "0.18.2"
 crossbeam-channel = "0.5.17"
 directories = "6"
-earshot = "1.2"
+earshot = "2.0"
 ebur128 = "0.1.11"
 eframe = { version = "0.38.0", default-features = false, features = ["glow", "default_fonts", "system_fonts", "clipboard", "links", "accesskit"] }
 egui-phosphor = "0.15"
