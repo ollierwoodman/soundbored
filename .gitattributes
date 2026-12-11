@@ -1,0 +1,6 @@
+# Store text files with LF line endings in the repository, whatever each contributor's
+# core.autocrlf setting is. Checkouts use the platform's line endings.
+* text=auto
+
+*.png binary
+*.zip binary

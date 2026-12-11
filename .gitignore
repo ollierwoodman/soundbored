@@ -1,0 +1,8 @@
+/target
+*.tmp
+/dist
+
+# egui_kittest output from a failed or updating snapshot run (only the .png baselines are tracked)
+/tests/snapshots/**/*.new.png
+/tests/snapshots/**/*.diff.png
+/tests/snapshots/**/*.old.png

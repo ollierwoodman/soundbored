@@ -1,0 +1,64 @@
+name: Release
+
+# Push a tag such as v0.1.0 (it must match the version in Cargo.toml). This builds the portable
+# zip with scripts/package.ps1 and attaches it and SHA256SUMS to a *draft* GitHub release, with
+# that version's CHANGELOG.md section as the notes. Check the draft, then publish it by hand:
+# the in-app updater only sees published, non-pre-release releases.
+
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write
+
+env:
+  CARGO_TERM_COLOR: always
+
+jobs:
+  release:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: dtolnay/rust-toolchain@stable
+
+      - uses: taiki-e/install-action@v2
+        with:
+          tool: cargo-about
+
+      - name: Check the tag matches Cargo.toml
+        shell: pwsh
+        run: |
+          $version = (Select-String -Path Cargo.toml -Pattern '^version\s*=\s*"([^"]+)"' | Select-Object -First 1).Matches.Groups[1].Value
+          if ("v$version" -ne $env:GITHUB_REF_NAME) {
+            throw "Tag $env:GITHUB_REF_NAME doesn't match the Cargo.toml version ($version)."
+          }
+          "VERSION=$version" >> $env:GITHUB_ENV
+
+      - name: Test
+        run: cargo test --locked
+
+      - name: Package
+        shell: pwsh
+        run: ./scripts/package.ps1
+
+      - name: Release notes from CHANGELOG.md
+        shell: pwsh
+        run: |
+          $text = Get-Content CHANGELOG.md -Raw
+          $pattern = '(?ms)^## \[?' + [regex]::Escape($env:VERSION) + '\]?[^\n]*\n(.*?)(?=^## |\z)'
+          $m = [regex]::Match($text, $pattern)
+          if (-not $m.Success -or -not $m.Groups[1].Value.Trim()) {
+            throw "CHANGELOG.md has no section for $env:VERSION."
+          }
+          Set-Content -Encoding utf8 -Path release-notes.md -Value $m.Groups[1].Value.Trim()
+
+      - name: Create the draft release
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create $env:GITHUB_REF_NAME `
+            "dist/soundbored-$env:VERSION-windows-x64.zip" dist/SHA256SUMS `
+            --draft --title "soundbored $env:VERSION" --notes-file release-notes.md

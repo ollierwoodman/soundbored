@@ -1,0 +1,55 @@
+name: Bug report
+description: Something in soundbored doesn't work as it should.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting this. If it's a security problem (for example in the keyboard hook,
+        the updater or tool downloads), please don't file it here: see SECURITY.md instead.
+
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What you did, what you expected, and what happened instead.
+      placeholder: |
+        I pressed Ctrl+Alt+S in a borderless-fullscreen game, then Q.
+        Expected: the clip plays in Discord. Instead: the HUD showed but nothing played.
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: If you can make it happen again, how?
+      placeholder: |
+        1. ...
+        2. ...
+
+  - type: textarea
+    id: diagnostics
+    attributes:
+      label: Diagnostics
+      description: |
+        In soundbored, open Settings → About → **Copy diagnostics** and paste the result here.
+        It holds versions and audio device names, nothing personal.
+      render: text
+    validations:
+      required: true
+
+  - type: input
+    id: game
+    attributes:
+      label: Game or voice app
+      description: If it's about playing clips in game, which game and voice app (Discord, in-game chat...)?
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: Log excerpt (optional)
+      description: |
+        Settings → About → **Open logs folder**. Paste the lines around the problem. Logs never
+        contain the keys you type.
+      render: text

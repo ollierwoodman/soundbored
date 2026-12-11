@@ -1,0 +1,27 @@
+# cargo-about configuration: which licences may ship in soundbored.exe, and in what order of
+# preference when a crate offers a choice. scripts/package.ps1 renders about.hbs with it into
+# THIRD-PARTY-NOTICES.txt. A dependency under a licence not listed here fails the release build.
+
+targets = ["x86_64-pc-windows-msvc"]
+ignore-build-dependencies = true
+ignore-dev-dependencies = true
+
+accepted = [
+    "MIT",
+    "Apache-2.0",
+    "Apache-2.0 WITH LLVM-exception",
+    "BSD-2-Clause",
+    "BSD-3-Clause",
+    "ISC",
+    "Zlib",
+    "BSL-1.0",
+    "Unicode-3.0",
+    "MPL-2.0",
+    "OFL-1.1",
+    "Ubuntu-font-1.0",
+    "CDLA-Permissive-2.0",
+    "0BSD",
+    "MIT-0",
+    "CC0-1.0",
+    "Unlicense",
+]
