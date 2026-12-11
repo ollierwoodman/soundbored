@@ -6,7 +6,7 @@ when it offers an update.
 
 ## Unreleased
 
-## [0.1.0]
+## 0.1.0 - 2026-12-11
 
 The first public release.
 
