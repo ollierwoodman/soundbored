@@ -4,6 +4,9 @@ A lightweight soundboard for game voice chat, written in Rust. Press a hotkey in
 pops up over the game, press a key and the clip plays **through your microphone**. Your real mic
 is mixed in, so you can keep talking while a clip plays.
 
+> **Early version.** soundbored is at 0.x: expect rough edges, and please
+> [report what breaks](../../issues/new/choose). The app tells you when an update is out.
+
 ![The Board page: clips bound to keys on a keyboard layout, colour-coded by tag](tests/snapshots/ui/board_wide.png)
 
 - **Find clips** on MyInstants, YouTube, TikTok, X, Reddit and other sites (via yt-dlp), or drop in
